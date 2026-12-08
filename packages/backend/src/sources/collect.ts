@@ -218,7 +218,7 @@ export async function enrichDetails(candidates: CollectionCandidate[], source: S
   return reads;
 }
 
-async function store(sourceId: string, runId: number, candidates: CollectionCandidate[], backfill: string | null) {
+async function store(sourceId: string, runId: number | null, candidates: CollectionCandidate[], backfill: string | null) {
   let created = 0;
   let revised = 0;
   for (const c of candidates) {
@@ -229,7 +229,8 @@ async function store(sourceId: string, runId: number, candidates: CollectionCand
       if (!(error instanceof PresentationMismatch)) throw error;
       // This article's transaction retained the consistent original and translation. Keep its
       // actionable failure on the fetch run, without withholding later articles in this listing.
-      await sql`UPDATE fetch_runs SET detail = coalesce(detail,'{}'::jsonb) || jsonb_build_object('presentationFailures',
+      // A stray post stored for an account outside this shard has no run of its own here.
+      if (runId !== null) await sql`UPDATE fetch_runs SET detail = coalesce(detail,'{}'::jsonb) || jsonb_build_object('presentationFailures',
         coalesce(detail->'presentationFailures','[]'::jsonb) ||
           ${sql.json([{ identityKey: identityKeyFor(material), url: c.url, error: error.message }])}::jsonb)
         WHERE id=${runId}`;
@@ -442,7 +443,7 @@ export async function collectXShard(key: string, sourceIds: string[]): Promise<{
       for (const owner of owners) {
         const handle = shardHandle(owner)?.toLowerCase();
         const mine = strays.filter((t) => t.user.screen_name.toLowerCase() === handle);
-        if (mine.length) created += (await store(owner.id, admitListing(mine.map(tweetToCandidate), owner), null)).created;
+        if (mine.length) created += (await store(owner.id, null, admitListing(mine.map(tweetToCandidate), owner), null)).created;
       }
     }
     // Only a fully stored search advances coverage. A failed write can replay every paid page;
