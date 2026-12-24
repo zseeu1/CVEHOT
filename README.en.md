@@ -52,7 +52,7 @@ phone; a second row there picks the accent colour.
 
 Only the industry pack. The engine is upstream's.
 
-- `industry/sources.json`: seven vulnerability sources, plus the newly created PoC repositories pushed hourly by `modules/cve-repo-index/`
+- `industry/sources.json`: eleven vulnerability sources, plus the newly created PoC repositories pushed hourly by `modules/cve-repo-index/`
 - `industry/taxonomy.ts`: categories rebuilt around exploit-in-the-wild, public PoC, vulnerability advisories, supply-chain poisoning and attack incidents
 - `industry/topics.json`: topics are vendors, components and vulnerability types
 - `industry/prompts/`: scoring and fact extraction rewritten for vulnerabilities

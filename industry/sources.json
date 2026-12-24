@@ -105,6 +105,90 @@
       "syndicate_fulltext": false
     },
     {
+      "id": "rss-tenable-cve",
+      "name": "Tenable CVE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.tenable.com/cve/feeds?sort=newest",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "漏洞通告"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-fortinet-psirt",
+      "name": "Fortinet PSIRT",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "fortinet",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "厂商",
+        "漏洞通告"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cisco-security",
+      "name": "Cisco Security Advisory",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "cisco",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "厂商",
+        "漏洞通告"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-zdi-published",
+      "name": "ZDI Published Advisories",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.zerodayinitiative.com/rss/published/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "漏洞通告",
+        "PoC"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
       "id": "json-ghsa-api",
       "name": "GitHub 安全公告 API",
       "kind": "json_list",

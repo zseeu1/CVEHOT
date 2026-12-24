@@ -61,7 +61,7 @@
 
 只动行业部分，引擎没改。
 
-- `industry/sources.json` 7 个漏洞信源（GitHub 安全公告、CVE 官方记录、PoC 仓库、供应链投毒、CISA 在野利用清单等），加上 `modules/cve-repo-index/` 每小时推送的新 PoC 仓库，一共 8 个在用
+- `industry/sources.json` 11 个漏洞信源（GitHub 安全公告、CVE 官方记录、PoC 仓库、供应链投毒、CISA 在野利用清单、Tenable/Fortinet/Cisco/ZDI 公告等），加上 `modules/cve-repo-index/` 每小时推送的新 PoC 仓库，一共 12 个在用
 - `industry/taxonomy.ts` 分类按漏洞视角：在野利用、公开 PoC、漏洞通告、供应链投毒、攻击事件
 - `industry/topics.json` 主题换成厂商、组件和漏洞类型
 - `industry/prompts/` 评分和事实抽取按漏洞视角重写，加了「不得由『高危』推断『在野利用』」这类硬规则
